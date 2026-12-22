@@ -1,0 +1,83 @@
+:root,
+[data-theme='dark'] {
+  --hk-gold: #ffb81c;
+  --hk-amber: #f59e0b;
+  --hk-amber-deep: #d97706;
+  --hk-cyan: #22d3ee;
+  --hk-sky: #0ea5e9;
+  --hk-cobalt: #1050b0;
+  --hk-emerald: #10b981;
+  --hk-rose: #f43f5e;
+
+  --hk-grad-brand: linear-gradient(135deg, #ffb81c 0%, #f09010 34%, #0ea5e9 72%, #22d3ee 100%);
+  --hk-grad-cool: linear-gradient(135deg, #22d3ee 0%, #1050b0 100%);
+  --hk-grad-warm: linear-gradient(135deg, #ffb81c 0%, #d97706 100%);
+  --hk-grad-ambient:
+    radial-gradient(ellipse 65% 45% at 15% 8%, rgba(245, 158, 11, 0.14), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 12%, rgba(14, 165, 233, 0.15), transparent 58%),
+    radial-gradient(ellipse 60% 50% at 50% 85%, rgba(16, 80, 176, 0.14), transparent 62%);
+
+  --hk-bg-app: #080c16;
+  --hk-bg-surface: #0f1626;
+  --hk-bg-elevated: #151f36;
+  --hk-bg-glass: rgba(15, 22, 38, 0.74);
+  --hk-bg-code: #0a101d;
+  --hk-code-text: #e2e8f0;
+  --hk-code-muted: #94a3b8;
+  --hk-code-border: rgba(255, 255, 255, 0.08);
+  --syn-kw: #ffb81c;
+  --syn-str: #34d399;
+  --syn-tag: #22d3ee;
+  --syn-fn: #60a5fa;
+  --syn-cm: #64748b;
+
+  --hk-border-subtle: rgba(255, 255, 255, 0.08);
+  --hk-border-default: rgba(255, 255, 255, 0.14);
+  --hk-border-accent: rgba(14, 165, 233, 0.45);
+
+  --hk-text-primary: #f4f7ff;
+  --hk-text-secondary: #a4b4d1;
+  --hk-text-muted: #6e7fa0;
+
+  --hk-shadow-card: 0 18px 46px rgba(0, 0, 0, 0.44);
+  --hk-shadow-glow: 0 0 38px rgba(14, 165, 233, 0.2), 0 0 28px rgba(245, 158, 11, 0.14);
+
+  --hk-radius-sm: 10px;
+  --hk-radius-md: 14px;
+  --hk-radius-lg: 20px;
+  --hk-radius-xl: 26px;
+  --hk-radius-pill: 9999px;
+
+  --hk-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --hk-font-mono: 'JetBrains Mono', Consolas, monospace;
+}
+
+[data-theme='light'] {
+  --hk-bg-app: #f4f7fc;
+  --hk-bg-surface: #ffffff;
+  --hk-bg-elevated: #f8faff;
+  --hk-bg-glass: rgba(255, 255, 255, 0.86);
+  --hk-bg-code: #f1f5fb;
+  --hk-code-text: #0f172a;
+  --hk-code-muted: #475569;
+  --hk-code-border: rgba(15, 23, 42, 0.1);
+  --syn-kw: #d97706;
+  --syn-str: #059669;
+  --syn-tag: #0284c7;
+  --syn-fn: #1050b0;
+  --syn-cm: #64748b;
+  --hk-grad-ambient:
+    radial-gradient(ellipse 65% 45% at 15% 8%, rgba(245, 158, 11, 0.11), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 12%, rgba(14, 165, 233, 0.12), transparent 58%);
+
+  --hk-border-subtle: rgba(15, 23, 42, 0.08);
+  --hk-border-default: rgba(15, 23, 42, 0.14);
+  --hk-border-accent: rgba(14, 165, 233, 0.55);
+
+  --hk-text-primary: #0f172a;
+  --hk-text-secondary: #475569;
+  --hk-text-muted: #64748b;
+
+  --hk-shadow-card: 0 18px 42px rgba(15, 23, 42, 0.08);
+  --hk-shadow-glow: 0 12px 32px rgba(14, 165, 233, 0.18);
+}
