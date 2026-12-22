@@ -1,0 +1,16 @@
+# Truncgil Hackathon (hackathon.truncgil.com)
+
+End-to-end physical, remote, and hybrid Hackathon Management System built by Truncgil Technology using the UXIGL design system, Laravel 12 + Reverb WebSockets, React, MySQL 8, and Redis.
+
+## Key Capabilities
+- Physical, remote, and hybrid hackathon scheduling with strict `starts_at` and `ends_at` windows
+- 1:1 Mentor Quota Lock (`accepted_teams <= approved_mentors`) with automatic waitlisting and COI guard
+- Non-invasive WebSocket (Laravel Reverb) presence & heartbeat activity monitoring (`online`, `active`, `idle`, `offline`)
+- Mandatory GitHub repository tracking with automatic `ends_at` hard cutoff lock (post-deadline commits/releases marked `invalid`)
+- Editable Constitutional Acceptance & Weighted Jury Rubric (global template + per-hackathon/track override summing to 100%)
+- Public Transparency Portal with per-criterion jury score breakdown and cryptographically verifiable PDF certificates (`/verify/{code}`)
+
+## Links
+- Platform: https://hackathon.truncgil.com/
+- Repository: https://github.com/umitunc/hackathon
+- Design System: https://uxigl.truncgil.com/
