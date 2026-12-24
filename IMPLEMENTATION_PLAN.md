@@ -1,4 +1,4 @@
-# Truncgil Hackathon Yönetim Sistemi — Katkı \& Uygulama Planı
+# Truncgil Hackathon Yönetim Sistemi — Katkı & Uygulama Planı
 
 
 
@@ -8,7 +8,7 @@ Ekip bağımlılıklarını doğru yansıtmak için öncelik sırası şu şekil
 
 
 
-1. **Sprint 1 — Çekirdek Şema \& Ortam (Hafta 1–2):**
+1. **Sprint 1 — Çekirdek Şema & Ortam (Hafta 1–2):**
 
   - `github_repositories`, `repo_commits`, `repo_releases`, `hackathon_mentors`, `teams` ve `submissions` tablolarının migration, index ve unique kısıtlamalarının hazırlanması.
 
@@ -20,15 +20,15 @@ Ekip bağımlılıklarını doğru yansıtmak için öncelik sırası şu şekil
 
   - Kontenjan dolduğunda başvuruların otomatik `waitlisted` durumuna alınması.
 
-3. **Sprint 3 — GitHub Webhook, Cutoff Kilidi \& Snapshot (`FR-07`, `FR-08`) (Hafta 5–6):**
+3. **Sprint 3 — GitHub Webhook, Cutoff Kilidi & Snapshot (`FR-07`, `FR-08`) (Hafta 5–6):**
 
   - Güvenli ve idempotent webhook alıcısı, Redis Queue tabanlı commit/release senkronizasyonu.
 
   - `CommitDeadlineValidator` ve `ReleaseCutoffLockService` ile `ends_at` cutoff kontrolü ve `submissions` tablosunda değişmez (immutable) snapshot kilitleme.
 
-4. **Sprint 4 — Jüri COI Bağlantısı \& Test/Kalite (`FR-09`) (Hafta 7–8):**
+4. **Sprint 4 — Jüri COI Bağlantısı & Test/Kalite (`FR-09`) (Hafta 7–8):**
 
-  - `FR-05` kapsamında mentör-takım eşleşmesinin, `FR-09` (Jüri Kabul \& COI) ve Sprint 4 puanlama akışına bağlanması (mentörün kendi takımını puanlamasını engelleyen otomatik COI kontrolü).
+  - `FR-05` kapsamında mentör-takım eşleşmesinin, `FR-09` (Jüri Kabul & COI) ve Sprint 4 puanlama akışına bağlanması (mentörün kendi takımını puanlamasını engelleyen otomatik COI kontrolü).
 
   - Opsiyonel Frontend desteği: `src/features/github-tracker` ve `src/features/transparency` altında 250–300 satır sınırına uygun UXIGL/React bileşenleri.
 
@@ -54,7 +54,7 @@ flowchart TD
 
    Q --> UTC["Zaman Normalizasyonu (UTC)"]
 
-   UTC --> VAL["CommitDeadlineValidator (committed_at \& pushed_at <= ends_at)"]
+   UTC --> VAL["CommitDeadlineValidator (committed_at & pushed_at <= ends_at)"]
 
     VAL -->|Geçerli| SAVE["repo_commits / repo_releases (is_valid=true)"]
 
@@ -82,7 +82,7 @@ flowchart TD
 
 | :--- | :--- | :--- |
 
-| `hackathon_mentors` | `hackathon_id`, `user_id`, `status`, `assigned_team_id` | `UNIQUE(hackathon_id, assigned_team_id)` |
+| `hackathon_mentors` | `hackathon_id`, `user_id`, `status` | `UNIQUE(hackathon_id, user_id)` |
 
 | `teams` | `hackathon_id`, `name`, `mentor_id`, `status` | `UNIQUE(hackathon_id, mentor_id)` (1:1 kilit) |
 
@@ -94,7 +94,7 @@ flowchart TD
 
 | `submissions` | `team_id`, `hackathon_id`, `locked_commit_sha`, `locked_release_tag`, `locked_at_utc`, `is_locked` | `UNIQUE(hackathon_id, team_id)` |
 
-
+| `webhook_deliveries` | `delivery_id`, `event_type`, `received_at_utc`, `processed_at_utc` | `UNIQUE(delivery_id)` |
 
 ---
 
@@ -108,7 +108,7 @@ flowchart TD
 
 - **Infrastructure (`app/Infrastructure/`):** GitHub API/Webhook adaptörü, Redis Queue/Idempotency deposu ve Eloquent repository implementasyonları.
 
-- **SOLID \& Modülerlik:** `CommitDeadlineValidator` yalnızca tarih kontrolü, `ReleaseCutoffLockService` yalnızca snapshot kilitleme, `MentorCapacityGuard` yalnızca 1:1 kapasite kontrolü yapar (dosya başı maks. 250–300 satır).
+- **SOLID & Modülerlik:** `CommitDeadlineValidator` yalnızca tarih kontrolü, `ReleaseCutoffLockService` yalnızca snapshot kilitleme, `MentorCapacityGuard` yalnızca 1:1 kapasite kontrolü yapar (dosya başı maks. 250–300 satır).
 
 
 
@@ -116,7 +116,7 @@ flowchart TD
 
 
 
-## 5. Kritik Mimari Kararlar \& Edge-Case Yönetimi
+## 5. Kritik Mimari Kararlar & Edge-Case Yönetimi
 
 
 
@@ -124,7 +124,7 @@ flowchart TD
 
 - Geliştirici yerel saatini geri alarak eski tarihli `committed_at` üretebileceği için yalnızca `committed_at <= ends_at` kontrolüne güvenilmez.
 
-- **Çapraz Kontrol:** `committed_at <= ends_at \&\& pushed_at <= ends_at \&\& received_at <= ends_at` şartının tamamı aranır.
+- **Çapraz Kontrol:** `committed_at <= ends_at && pushed_at <= ends_at && received_at <= ends_at` şartının tamamı aranır.
 
 - **Zaman Standardı:** Veritabanına yazılan ve karşılaştırılan tüm tarih/saat alanları **UTC** olarak normalize edilir (`HackathonWindow` Value Object'i içinde).
 
@@ -148,11 +148,11 @@ flowchart TD
 
 
 
-### 5.4. Webhook Güvenliği \& Idempotency
+### 5.4. Webhook Güvenliği & Idempotency
 
 - **İmza Doğrulama:** `X-Hub-Signature-256` başlığı HMAC-SHA256 ile doğrulanır ve timing attack riskine karşı **`hash_equals()`** kullanılır.
 
-- **Replay / Duplicate Engeli:** `X-GitHub-Delivery` UUID değeri Redis'te (TTL ile) saklanır; aynı UUID tekrar gelirse istek işlenmeden `200 OK` döndürülür.
+- **Replay / Duplicate Engeli:** `X-GitHub-Delivery` UUID değeri kalıcı olarak veritabanında (`webhook_deliveries` tablosu, `delivery_id UNIQUE`) saklanır; hızlı kontrol için Redis + DB kombinasyonu kullanılır. Aynı UUID tekrar gelirse istek işlenmeden `200 OK` döndürülür.
 
 - **Asenkron İşleme:** Ağır GitHub API senkronizasyonları webhook yanıt süresini bloklamamak için **Redis Queue Job**'a devredilir; controller anında `202 Accepted` döner.
 
