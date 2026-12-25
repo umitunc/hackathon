@@ -1,0 +1,233 @@
+name: truncgil-hackathon
+
+x-backend-env: &backend-env
+  APP_NAME: ${APP_NAME:-Truncgil Hackathon}
+  APP_ENV: ${APP_ENV:-local}
+  APP_DEBUG: ${APP_DEBUG:-true}
+  APP_TIMEZONE: ${APP_TIMEZONE:-UTC}
+  APP_URL: ${APP_URL:-http://localhost:8080}
+  APP_KEY: ${APP_KEY:-}
+  DB_CONNECTION: ${DB_CONNECTION:-mysql}
+  DB_HOST: ${DB_HOST:-mysql}
+  DB_PORT: ${DB_PORT:-3306}
+  DB_DATABASE: ${DB_DATABASE:-hackathon}
+  DB_USERNAME: ${DB_USERNAME:-hackathon}
+  DB_PASSWORD: ${DB_PASSWORD:-change_me_local_db_pass}
+  REDIS_HOST: ${REDIS_HOST:-redis}
+  REDIS_PORT: ${REDIS_PORT:-6379}
+  REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+  CACHE_STORE: ${CACHE_STORE:-redis}
+  QUEUE_CONNECTION: ${QUEUE_CONNECTION:-redis}
+  SESSION_DRIVER: ${SESSION_DRIVER:-redis}
+  BROADCAST_CONNECTION: ${BROADCAST_CONNECTION:-reverb}
+  REVERB_APP_ID: ${REVERB_APP_ID:-hackathon-local}
+  REVERB_APP_KEY: ${REVERB_APP_KEY:-local-dev-reverb-key}
+  REVERB_APP_SECRET: ${REVERB_APP_SECRET:-}
+  REVERB_HOST: ${REVERB_HOST:-reverb}
+  REVERB_INTERNAL_PORT: ${REVERB_INTERNAL_PORT:-8080}
+  REVERB_SCHEME: ${REVERB_SCHEME:-http}
+  GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:-}
+  GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+00:00
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-hackathon}
+      MYSQL_USER: ${DB_USERNAME:-hackathon}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-change_me_local_db_pass}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-change_me_local_root_pass}
+      TZ: UTC
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - hackathon_net
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -uroot -p"$${MYSQL_ROOT_PASSWORD}" --silent
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - |
+        if [ -n "$${REDIS_PASSWORD:-}" ]; then
+          exec redis-server --appendonly yes --requirepass "$${REDIS_PASSWORD}"
+        else
+          exec redis-server --appendonly yes
+        fi
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - hackathon_net
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          if [ -n "$${REDIS_PASSWORD:-}" ]; then
+            redis-cli -a "$${REDIS_PASSWORD}" ping | grep -q PONG
+          else
+            redis-cli ping | grep -q PONG
+          fi
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: truncgil-hackathon-php:local
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - hackathon_net
+    healthcheck:
+      test:
+        - CMD
+        - php
+        - -r
+        - $$s=@fsockopen('127.0.0.1',9000,$$e,$$m,2); if(!$$s){exit(1);} fclose($$s);
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  reverb:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: truncgil-hackathon-php:local
+    restart: unless-stopped
+    command: ["/usr/local/bin/reverb-entrypoint.sh"]
+    environment:
+      <<: *backend-env
+    ports:
+      - "${REVERB_PORT:-8081}:${REVERB_INTERNAL_PORT:-8080}"
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - hackathon_net
+    healthcheck:
+      test:
+        - CMD
+        - php
+        - -r
+        - $$p=(int)(getenv('REVERB_INTERNAL_PORT')?:8080); $$s=@fsockopen('127.0.0.1',$$p,$$e,$$m,2); if(!$$s){exit(1);} fclose($$s);
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  queue:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: truncgil-hackathon-php:local
+    restart: unless-stopped
+    command: ["/usr/local/bin/queue-entrypoint.sh"]
+    environment:
+      <<: *backend-env
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - hackathon_net
+    healthcheck:
+      test:
+        - CMD
+        - php
+        - /usr/local/share/hackathon/queue-healthcheck.php
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 5s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+        VITE_REVERB_APP_KEY: ${VITE_REVERB_APP_KEY:-local-dev-reverb-key}
+        VITE_REVERB_HOST: ${VITE_REVERB_HOST:-localhost}
+        VITE_REVERB_PORT: ${VITE_REVERB_PORT:-8080}
+        VITE_REVERB_SCHEME: ${VITE_REVERB_SCHEME:-http}
+    image: truncgil-hackathon-frontend:local
+    restart: unless-stopped
+    networks:
+      - hackathon_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz | grep -q ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "${NGINX_PORT:-8080}:80"
+    volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./backend:/var/www/html:ro
+    depends_on:
+      app:
+        condition: service_healthy
+      reverb:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    networks:
+      - hackathon_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz | grep -q ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  hackathon_net:
+    driver: bridge
