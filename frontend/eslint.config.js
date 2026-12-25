@@ -31,7 +31,10 @@ export default tseslint.config(
       ],
       'react-refresh/only-export-components': [
         'warn',
-        { allowConstantExport: true, allowExportNames: ['useLocale', 'useTenant', 'useThemeMode'] },
+        {
+          allowConstantExport: true,
+          allowExportNames: ['useContainer', 'useLocale', 'useTenant', 'useThemeMode'],
+        },
       ],
     },
   },

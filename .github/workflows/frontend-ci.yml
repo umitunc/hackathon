@@ -1,0 +1,56 @@
+name: Frontend CI Fast Gate
+
+on:
+  pull_request:
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-ci.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-frontend:
+    name: Typecheck, Lint, Coverage, Line-Limit, Build & Secret Scan
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run TypeScript strict typecheck
+        run: npm run typecheck
+
+      - name: Run ESLint & Clean Architecture boundary checks
+        run: npm run lint
+
+      - name: Run Vitest unit & integration tests with coverage
+        run: npm run test:coverage
+
+      - name: Enforce 300-line file size limit
+        run: npm run check:line-limit
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Scan dist bundle for leaked secrets
+        run: npm run check:secrets

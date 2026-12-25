@@ -1,7 +1,10 @@
+import { BootstrapOverviewPage } from '@presentation/pages/BootstrapOverviewPage';
+import { AppProvider } from '@presentation/providers/AppProvider';
+
 export function App() {
   return (
-    <main data-testid="bootstrap-root">
-      <h1>Truncgil Hackathon Frontend Bootstrap</h1>
-    </main>
+    <AppProvider>
+      <BootstrapOverviewPage />
+    </AppProvider>
   );
 }
