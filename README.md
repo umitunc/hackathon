@@ -74,6 +74,41 @@ All core screens were designed for the **UXIGL Liquid Glass** aesthetic using th
 
 ---
 
+## One-Command Docker Development Setup
+
+The full local stack (**Nginx Edge Proxy**, **PHP 8.4-FPM**, **Laravel Reverb WebSockets**, **Redis Queue Worker**, **MySQL 8**, **Redis 7**, and **Frontend SPA**) runs via Docker Compose with healthchecks and zero committed secrets.
+
+### 1. Start the Stack
+
+```bash
+cp .env.example .env   # Optional: safe defaults work out of the box
+docker compose up -d --build
+```
+
+### 2. Verify Service Health (`7/7 healthy`)
+
+```bash
+docker compose ps
+```
+
+| Service | Container Role | Default Host Port | Edge Route / Health Probe |
+| :--- | :--- | :---: | :--- |
+| **`nginx`** | Edge HTTP & WebSocket Reverse Proxy | `8080` (`NGINX_PORT`) | `/`, `/api`, `/app`, `/embed.js`, `/healthz` |
+| **`frontend`** | Multi-stage Node 22 + Nginx SPA & Embed Asset Server | Internal (`80`) | Proxied via `http://localhost:8080/` & `/embed.js` |
+| **`app`** | PHP 8.4-FPM Application Runtime (`UTC`, Composer 2) | Internal (`9000`) | Proxied via `http://localhost:8080/api` |
+| **`reverb`** | Laravel Reverb WebSocket Server (standby-aware) | `8081` (`REVERB_PORT`) | Proxied via `ws://localhost:8080/app` |
+| **`queue`** | Redis Queue Worker (signal & standby-aware) | Internal | Redis ping + worker readiness check |
+| **`mysql`** | MySQL 8.0 (`utf8mb4`, `+00:00` UTC, `mysql_data`) | `3306` (`MYSQL_PORT`) | `mysqladmin ping` |
+| **`redis`** | Redis 7 Alpine (`appendonly`, `redis_data`) | `6379` (`REDIS_PORT`) | `redis-cli ping` |
+
+### 3. Stop & Clean Up Volumes
+
+```bash
+docker compose down -v
+```
+
+---
+
 ## Landing Page (`landing/`)
 
 The promotional presentation site lives in [`landing/`](landing/) and uses React 19, TypeScript 5.8, Vite 6, `lucide-react`, and `truncgil-uxigl` with:
