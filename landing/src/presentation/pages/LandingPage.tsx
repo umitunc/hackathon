@@ -1,22 +1,27 @@
 import { Footer } from '@presentation/components/layout/Footer';
 import { Navbar } from '@presentation/components/layout/Navbar';
 import { ArchitectureSection } from '@presentation/components/sections/ArchitectureSection';
+import { CommandCenterSection } from '@presentation/components/sections/CommandCenterSection';
 import { CtaSection } from '@presentation/components/sections/CtaSection';
 import { EventModesSection } from '@presentation/components/sections/EventModesSection';
 import { FaqSection } from '@presentation/components/sections/FaqSection';
 import { FeaturesSection } from '@presentation/components/sections/FeaturesSection';
 import { HeroSection } from '@presentation/components/sections/HeroSection';
 import { MockupGallerySection } from '@presentation/components/sections/MockupGallerySection';
+import { useCommandCenter } from '@presentation/hooks/useCommandCenter';
 import { useCopySnippet } from '@presentation/hooks/useCopySnippet';
 import { useLandingContent } from '@presentation/hooks/useLandingContent';
 import { useDocumentSeo, useLocale } from '@presentation/hooks/useLocale';
 import { useTheme } from '@presentation/hooks/useTheme';
+import { getCommandCenterCopy } from '@presentation/utils/commandCenterCopy';
 
 export function LandingPage() {
   const { locale, switchLocale } = useLocale();
   const content = useLandingContent(locale);
   const { theme, toggleTheme } = useTheme();
   const { copiedKey, copyText } = useCopySnippet(content.ui.copyToastTitle);
+  const commandCenter = useCommandCenter();
+  const commandCenterCopy = getCommandCenterCopy(locale);
 
   useDocumentSeo(locale, content.seo);
 
@@ -41,6 +46,12 @@ export function LandingPage() {
           onCopy={copyText}
         />
         <MockupGallerySection ui={content.ui} theme={theme} slides={content.mockupSlides} />
+        <CommandCenterSection
+          copy={commandCenterCopy}
+          scope={commandCenter.scope}
+          snapshot={commandCenter.snapshot}
+          onChangeScope={commandCenter.setScope}
+        />
         <ArchitectureSection
           ui={content.ui}
           layers={content.architectureLayers}
