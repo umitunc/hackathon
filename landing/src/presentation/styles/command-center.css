@@ -1,0 +1,151 @@
+/* Interactive Command Center Preview */
+.cc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+.cc-team-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cc-team-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cc-team-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--hk-text-primary);
+}
+
+.cc-team-meta {
+  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--hk-text-secondary);
+}
+
+.cc-participant-list,
+.cc-logs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cc-participant-row,
+.cc-log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hk-border-subtle);
+}
+
+.cc-participant-row:last-child,
+.cc-log-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cc-participant-info,
+.cc-log-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cc-participant-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--hk-text-primary);
+}
+
+.cc-participant-role {
+  font-size: 12.5px;
+  color: var(--hk-text-secondary);
+}
+
+.cc-participant-metrics {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cc-active-minutes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--hk-font-mono);
+  font-size: 12.5px;
+  color: var(--hk-text-secondary);
+  min-width: 58px;
+  justify-content: flex-end;
+}
+
+.hk-badge--cyan .pulse-dot {
+  background: var(--hk-cyan);
+  box-shadow: 0 0 10px var(--hk-cyan);
+}
+
+.cc-logs-card {
+  margin-top: 22px;
+  padding: 22px;
+}
+
+.cc-logs-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hk-cyan);
+  margin-bottom: 8px;
+}
+
+.cc-logs-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--hk-text-primary);
+}
+
+.cc-empty {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--hk-text-secondary);
+}
+
+@media (max-width: 640px) {
+  .cc-participant-row,
+  .cc-log-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cc-participant-metrics {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
