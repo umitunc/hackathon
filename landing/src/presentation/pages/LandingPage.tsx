@@ -3,6 +3,7 @@ import { Navbar } from '@presentation/components/layout/Navbar';
 import { ArchitectureSection } from '@presentation/components/sections/ArchitectureSection';
 import { CommandCenterSection } from '@presentation/components/sections/CommandCenterSection';
 import { CtaSection } from '@presentation/components/sections/CtaSection';
+import { CutoffMonitorSection } from '@presentation/components/sections/CutoffMonitorSection';
 import { EventModesSection } from '@presentation/components/sections/EventModesSection';
 import { FaqSection } from '@presentation/components/sections/FaqSection';
 import { FeaturesSection } from '@presentation/components/sections/FeaturesSection';
@@ -10,10 +11,12 @@ import { HeroSection } from '@presentation/components/sections/HeroSection';
 import { MockupGallerySection } from '@presentation/components/sections/MockupGallerySection';
 import { useCommandCenter } from '@presentation/hooks/useCommandCenter';
 import { useCopySnippet } from '@presentation/hooks/useCopySnippet';
+import { useCutoffMonitor } from '@presentation/hooks/useCutoffMonitor';
 import { useLandingContent } from '@presentation/hooks/useLandingContent';
 import { useDocumentSeo, useLocale } from '@presentation/hooks/useLocale';
 import { useTheme } from '@presentation/hooks/useTheme';
 import { getCommandCenterCopy } from '@presentation/utils/commandCenterCopy';
+import { getCutoffMonitorCopy } from '@presentation/utils/cutoffMonitorCopy';
 
 export function LandingPage() {
   const { locale, switchLocale } = useLocale();
@@ -22,6 +25,8 @@ export function LandingPage() {
   const { copiedKey, copyText } = useCopySnippet(content.ui.copyToastTitle);
   const commandCenter = useCommandCenter();
   const commandCenterCopy = getCommandCenterCopy(locale);
+  const cutoffMonitor = useCutoffMonitor();
+  const cutoffMonitorCopy = getCutoffMonitorCopy(locale);
 
   useDocumentSeo(locale, content.seo);
 
@@ -51,6 +56,13 @@ export function LandingPage() {
           scope={commandCenter.scope}
           snapshot={commandCenter.snapshot}
           onChangeScope={commandCenter.setScope}
+        />
+        <CutoffMonitorSection
+          copy={cutoffMonitorCopy}
+          snapshot={cutoffMonitor.snapshot}
+          filter={cutoffMonitor.filter}
+          onSelectRepo={cutoffMonitor.setRepoId}
+          onChangeFilter={cutoffMonitor.setFilter}
         />
         <ArchitectureSection
           ui={content.ui}

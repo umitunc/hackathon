@@ -1,0 +1,225 @@
+/* Mockup 02 — GitHub Cutoff Engine Header & Timeline */
+.co-repo-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.co-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.co-header-bar {
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.co-header-left,
+.co-header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.co-engine-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hk-grad-brand);
+  color: #080c16;
+  flex-shrink: 0;
+}
+
+.co-engine-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--hk-text-primary);
+}
+
+.co-pill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--hk-radius-pill);
+  border: 1px solid var(--hk-border-subtle);
+  background: var(--hk-bg-elevated);
+  color: var(--hk-text-secondary);
+  font-family: var(--hk-font-mono);
+  font-size: 12px;
+}
+
+.co-timeline-card {
+  padding: 22px 24px;
+}
+
+.co-timeline-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--hk-text-primary);
+}
+
+.co-timeline-head p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--hk-text-secondary);
+}
+
+.co-timeline-head code {
+  font-family: var(--hk-font-mono);
+  color: var(--hk-cyan);
+}
+
+.co-timeline-canvas {
+  position: relative;
+  height: 158px;
+  margin-top: 18px;
+  border-radius: var(--hk-radius-md);
+  border: 1px solid var(--hk-border-subtle);
+  background-color: var(--hk-bg-code);
+  background-image:
+    linear-gradient(to right, var(--hk-border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hk-border-subtle) 1px, transparent 1px);
+  background-size: 40px 32px;
+  overflow: hidden;
+}
+
+.co-cutoff-zone {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(244, 63, 94, 0.1);
+}
+
+.co-cutoff-line {
+  position: absolute;
+  top: 26px;
+  bottom: 0;
+  border-left: 2px dashed var(--hk-rose);
+  transform: translateX(-1px);
+}
+
+.co-cutoff-pill {
+  position: absolute;
+  top: 10px;
+  transform: translateX(-50%);
+  padding: 3px 12px;
+  border-radius: var(--hk-radius-pill);
+  font-family: var(--hk-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--hk-rose);
+  background: rgba(244, 63, 94, 0.16);
+  border: 1px solid rgba(244, 63, 94, 0.5);
+  z-index: 3;
+}
+
+.co-track {
+  position: absolute;
+  top: 62%;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+}
+
+.co-track--valid {
+  background: linear-gradient(90deg, var(--hk-sky), var(--hk-emerald));
+}
+
+.co-track--invalid {
+  background: rgba(244, 63, 94, 0.65);
+}
+
+.co-node {
+  position: absolute;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.co-node-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--hk-emerald);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+}
+
+.co-node--release .co-node-dot {
+  width: 15px;
+  height: 15px;
+  box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.3);
+}
+
+.co-node--invalid {
+  color: var(--hk-rose);
+}
+
+.co-marker-callout {
+  position: absolute;
+  top: 38%;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-family: var(--hk-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.co-marker-callout--valid {
+  top: auto;
+  bottom: 24px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  color: var(--hk-emerald);
+}
+
+.co-marker-callout--invalid {
+  top: 36%;
+  background: rgba(244, 63, 94, 0.16);
+  border: 1px solid rgba(244, 63, 94, 0.5);
+  color: var(--hk-rose);
+  font-size: 10px;
+}
+
+.co-axis {
+  position: relative;
+  height: 18px;
+  margin-top: 10px;
+  font-family: var(--hk-font-mono);
+  font-size: 11.5px;
+  color: var(--hk-text-secondary);
+}
+
+.co-axis span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.co-axis-cutoff {
+  color: var(--hk-rose);
+  font-weight: 700;
+}
