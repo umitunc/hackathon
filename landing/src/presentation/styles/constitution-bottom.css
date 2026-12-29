@@ -1,0 +1,101 @@
+/* Mockup 04 — Acceptance Criteria, Version History & Responsive Layout */
+.cs-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.cs-sub-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hk-amber);
+}
+
+.cs-sub-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--hk-text-primary);
+}
+
+.cs-acc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--hk-radius-sm);
+  border: 1px solid var(--hk-border-subtle);
+}
+
+.cs-acc-label {
+  font-size: 13px;
+  color: var(--hk-text-primary);
+  flex: 1;
+  min-width: 180px;
+}
+
+.cs-acc-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cs-badge-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.cs-acc-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.cs-ver-row {
+  padding: 12px;
+  border-radius: var(--hk-radius-sm);
+  border: 1px solid var(--hk-border-subtle);
+  background: var(--hk-bg-elevated);
+}
+
+.cs-ver-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cs-ver-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hk-text-primary);
+}
+
+.cs-ver-date,
+.cs-ver-author {
+  font-family: var(--hk-font-mono);
+  font-size: 11.5px;
+  color: var(--hk-text-secondary);
+}
+
+.cs-ver-summary {
+  margin: 6px 0 4px;
+  font-size: 12.5px;
+  color: var(--hk-text-secondary);
+}
+
+@media (max-width: 960px) {
+  .cs-main-grid,
+  .cs-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-add-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

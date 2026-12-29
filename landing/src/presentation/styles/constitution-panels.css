@@ -1,0 +1,197 @@
+/* Mockup 04 — Weight Meter, Jury Preview, Acceptance & Version History */
+.cs-removed-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--hk-text-secondary);
+}
+
+.cs-add-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 72px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.cs-input {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--hk-border-default);
+  background: var(--hk-bg-surface);
+  color: var(--hk-text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  min-width: 0;
+}
+
+.cs-input--num {
+  font-family: var(--hk-font-mono);
+  text-align: center;
+}
+
+.cs-meter-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.cs-meter-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--hk-bg-elevated);
+  border: 1px solid var(--hk-border-subtle);
+  overflow: hidden;
+}
+
+.cs-meter-fill {
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.cs-meter-fill--valid { background: var(--hk-emerald); }
+.cs-meter-fill--remaining { background: var(--hk-amber); }
+.cs-meter-fill--excess { background: var(--hk-rose); }
+
+.cs-meter-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cs-meter-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.cs-meter-status--valid { color: var(--hk-emerald); }
+.cs-meter-status--invalid { color: var(--hk-rose); }
+
+.cs-saved-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--hk-emerald);
+}
+
+/* Jury Evaluation Card */
+.cs-submission-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--hk-radius-md);
+  border: 1px solid var(--hk-border-subtle);
+  background: var(--hk-bg-elevated);
+  font-size: 12.5px;
+}
+
+.cs-submission-info {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--hk-text-secondary);
+}
+
+.cs-submission-info strong {
+  color: var(--hk-text-primary);
+}
+
+.cs-locked-chip {
+  font-family: var(--hk-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--hk-radius-pill);
+  border: 1px solid var(--hk-border-default);
+  color: var(--hk-text-secondary);
+}
+
+.cs-score-list,
+.cs-acc-list,
+.cs-ver-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cs-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hk-border-subtle);
+}
+
+.cs-score-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--hk-text-primary);
+}
+
+.cs-total-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--hk-radius-md);
+  border: 1px solid var(--hk-border-subtle);
+  background: var(--hk-bg-elevated);
+  font-size: 14px;
+  color: var(--hk-text-secondary);
+}
+
+.cs-total-box strong {
+  font-family: var(--hk-font-mono);
+  font-size: 20px;
+  color: var(--hk-text-primary);
+}
+
+.cs-score-paused {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hk-amber);
+}
+
+.cs-coi-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--hk-radius-md);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--hk-emerald);
+}
+
+.cs-coi-box strong {
+  display: block;
+  font-size: 13.5px;
+}
+
+.cs-coi-box span {
+  display: block;
+  font-size: 12px;
+  color: var(--hk-text-secondary);
+}
+
+.cs-submit-btn {
+  width: 100%;
+  justify-content: center;
+}
+
