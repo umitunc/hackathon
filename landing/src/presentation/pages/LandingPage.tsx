@@ -2,6 +2,7 @@ import { Footer } from '@presentation/components/layout/Footer';
 import { Navbar } from '@presentation/components/layout/Navbar';
 import { ArchitectureSection } from '@presentation/components/sections/ArchitectureSection';
 import { CommandCenterSection } from '@presentation/components/sections/CommandCenterSection';
+import { ConstitutionStudioSection } from '@presentation/components/sections/ConstitutionStudioSection';
 import { CtaSection } from '@presentation/components/sections/CtaSection';
 import { CutoffMonitorSection } from '@presentation/components/sections/CutoffMonitorSection';
 import { EventModesSection } from '@presentation/components/sections/EventModesSection';
@@ -10,12 +11,14 @@ import { FeaturesSection } from '@presentation/components/sections/FeaturesSecti
 import { HeroSection } from '@presentation/components/sections/HeroSection';
 import { MockupGallerySection } from '@presentation/components/sections/MockupGallerySection';
 import { useCommandCenter } from '@presentation/hooks/useCommandCenter';
+import { useConstitutionStudio } from '@presentation/hooks/useConstitutionStudio';
 import { useCopySnippet } from '@presentation/hooks/useCopySnippet';
 import { useCutoffMonitor } from '@presentation/hooks/useCutoffMonitor';
 import { useLandingContent } from '@presentation/hooks/useLandingContent';
 import { useDocumentSeo, useLocale } from '@presentation/hooks/useLocale';
 import { useTheme } from '@presentation/hooks/useTheme';
 import { getCommandCenterCopy } from '@presentation/utils/commandCenterCopy';
+import { getConstitutionStudioCopy } from '@presentation/utils/constitutionStudioCopy';
 import { getCutoffMonitorCopy } from '@presentation/utils/cutoffMonitorCopy';
 
 export function LandingPage() {
@@ -27,6 +30,8 @@ export function LandingPage() {
   const commandCenterCopy = getCommandCenterCopy(locale);
   const cutoffMonitor = useCutoffMonitor();
   const cutoffMonitorCopy = getCutoffMonitorCopy(locale);
+  const constitutionStudio = useConstitutionStudio();
+  const constitutionStudioCopy = getConstitutionStudioCopy(locale);
 
   useDocumentSeo(locale, content.seo);
 
@@ -63,6 +68,10 @@ export function LandingPage() {
           filter={cutoffMonitor.filter}
           onSelectRepo={cutoffMonitor.setRepoId}
           onChangeFilter={cutoffMonitor.setFilter}
+        />
+        <ConstitutionStudioSection
+          copy={constitutionStudioCopy}
+          studio={constitutionStudio}
         />
         <ArchitectureSection
           ui={content.ui}
