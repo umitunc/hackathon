@@ -9,6 +9,7 @@ import { EventModesSection } from '@presentation/components/sections/EventModesS
 import { FaqSection } from '@presentation/components/sections/FaqSection';
 import { FeaturesSection } from '@presentation/components/sections/FeaturesSection';
 import { HeroSection } from '@presentation/components/sections/HeroSection';
+import { MentorQuotaSection } from '@presentation/components/sections/MentorQuotaSection';
 import { MockupGallerySection } from '@presentation/components/sections/MockupGallerySection';
 import { useCommandCenter } from '@presentation/hooks/useCommandCenter';
 import { useConstitutionStudio } from '@presentation/hooks/useConstitutionStudio';
@@ -16,10 +17,12 @@ import { useCopySnippet } from '@presentation/hooks/useCopySnippet';
 import { useCutoffMonitor } from '@presentation/hooks/useCutoffMonitor';
 import { useLandingContent } from '@presentation/hooks/useLandingContent';
 import { useDocumentSeo, useLocale } from '@presentation/hooks/useLocale';
+import { useMentorQuota } from '@presentation/hooks/useMentorQuota';
 import { useTheme } from '@presentation/hooks/useTheme';
 import { getCommandCenterCopy } from '@presentation/utils/commandCenterCopy';
 import { getConstitutionStudioCopy } from '@presentation/utils/constitutionStudioCopy';
 import { getCutoffMonitorCopy } from '@presentation/utils/cutoffMonitorCopy';
+import { getMentorQuotaCopy } from '@presentation/utils/mentorQuotaCopy';
 
 export function LandingPage() {
   const { locale, switchLocale } = useLocale();
@@ -32,6 +35,8 @@ export function LandingPage() {
   const cutoffMonitorCopy = getCutoffMonitorCopy(locale);
   const constitutionStudio = useConstitutionStudio();
   const constitutionStudioCopy = getConstitutionStudioCopy(locale);
+  const mentorQuota = useMentorQuota();
+  const mentorQuotaCopy = getMentorQuotaCopy(locale);
 
   useDocumentSeo(locale, content.seo);
 
@@ -73,6 +78,7 @@ export function LandingPage() {
           copy={constitutionStudioCopy}
           studio={constitutionStudio}
         />
+        <MentorQuotaSection copy={mentorQuotaCopy} quota={mentorQuota} />
         <ArchitectureSection
           ui={content.ui}
           layers={content.architectureLayers}
