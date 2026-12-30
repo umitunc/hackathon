@@ -1,0 +1,210 @@
+name: Kanban Board Automation
+
+on:
+  issues:
+    types: [assigned, closed, reopened]
+  create:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review, closed]
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  sync-kanban:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Move linked issue(s) on Truncgil Hackathon Kanban Board
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.PROJECT_TOKEN }}
+          script: |
+            const PROJECT_ID = 'PVT_kwHOELpLlc4BxF4Q';
+            const STATUS_FIELD_ID = 'PVTSSF_lAHOELpLlc4BxF4Qzhu_gQo';
+            const STATUS_OPTIONS = {
+              Backlog: '2cff0c6b',
+              Todo: '64c00645',
+              'In Progress': '8dc75ada',
+              'In Review': '92b8cd15',
+              Done: '182a526b',
+            };
+
+            const { owner, repo } = context.repo;
+            const event = context.eventName;
+            const payload = context.payload;
+
+            function extractIssueNumbersFromText(text) {
+              if (!text) return [];
+              const found = new Set();
+              const re = /(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|part of|refs?)\s*:?\s*#(\d+)/gi;
+              for (const m of text.matchAll(re)) found.add(Number(m[1]));
+              return [...found];
+            }
+
+            function extractIssueNumbersFromBranch(branch) {
+              if (!branch) return [];
+              const found = new Set();
+              for (const m of branch.matchAll(/(?:^|[\/_-])(?:issue[-_])?(\d+)(?:[-_\/]|$)/gi)) {
+                found.add(Number(m[1]));
+              }
+              return [...found];
+            }
+
+            async function getLinkedIssuesForPr(pr) {
+              const numbers = new Set();
+              try {
+                const res = await github.graphql(
+                  `query($owner: String!, $repo: String!, $number: Int!) {
+                    repository(owner: $owner, name: $repo) {
+                      pullRequest(number: $number) {
+                        closingIssuesReferences(first: 20) { nodes { number } }
+                      }
+                    }
+                  }`,
+                  { owner, repo, number: pr.number }
+                );
+                for (const node of res?.repository?.pullRequest?.closingIssuesReferences?.nodes || []) {
+                  numbers.add(node.number);
+                }
+              } catch (err) {
+                core.warning(`Could not query closingIssuesReferences: ${err.message}`);
+              }
+              for (const n of extractIssueNumbersFromText(`${pr.title || ''}\n${pr.body || ''}`)) {
+                numbers.add(n);
+              }
+              for (const n of extractIssueNumbersFromBranch(pr.head?.ref)) {
+                numbers.add(n);
+              }
+              return [...numbers];
+            }
+
+            async function ensureAndMoveIssue(issueNumber, targetStatus, options = {}) {
+              const optionId = STATUS_OPTIONS[targetStatus];
+              if (!optionId) throw new Error(`Unknown status: ${targetStatus}`);
+
+              const issueRes = await github.graphql(
+                `query($owner: String!, $repo: String!, $number: Int!) {
+                  repository(owner: $owner, name: $repo) {
+                    issue(number: $number) {
+                      id
+                      state
+                      projectItems(first: 20) {
+                        nodes {
+                          id
+                          project { id }
+                          fieldValueByName(name: "Status") {
+                            ... on ProjectV2ItemFieldSingleSelectValue { name }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }`,
+                { owner, repo, number: issueNumber }
+              );
+
+              const issue = issueRes?.repository?.issue;
+              if (!issue) {
+                core.info(`#${issueNumber} is not an issue in ${owner}/${repo}, skipping.`);
+                return;
+              }
+
+              let item = (issue.projectItems?.nodes || []).find((n) => n.project?.id === PROJECT_ID);
+              const currentStatus = item?.fieldValueByName?.name || null;
+
+              if (options.skipIfIn && options.skipIfIn.includes(currentStatus)) {
+                core.info(`Issue #${issueNumber} is already in "${currentStatus}", leaving unchanged.`);
+                return;
+              }
+
+              if (!item) {
+                const addRes = await github.graphql(
+                  `mutation($projectId: ID!, $contentId: ID!) {
+                    addProjectV2ItemById(input: { projectId: $projectId, contentId: $contentId }) {
+                      item { id }
+                    }
+                  }`,
+                  { projectId: PROJECT_ID, contentId: issue.id }
+                );
+                item = addRes.addProjectV2ItemById.item;
+                core.info(`Added issue #${issueNumber} to project board.`);
+              }
+
+              await github.graphql(
+                `mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $optionId: String!) {
+                  updateProjectV2ItemFieldValue(
+                    input: {
+                      projectId: $projectId
+                      itemId: $itemId
+                      fieldId: $fieldId
+                      value: { singleSelectOptionId: $optionId }
+                    }
+                  ) {
+                    projectV2Item { id }
+                  }
+                }`,
+                {
+                  projectId: PROJECT_ID,
+                  itemId: item.id,
+                  fieldId: STATUS_FIELD_ID,
+                  optionId,
+                }
+              );
+              core.info(`Moved issue #${issueNumber}: "${currentStatus || 'None'}" -> "${targetStatus}".`);
+            }
+
+            let targetStatus = null;
+            let issueNumbers = [];
+            let moveOptions = {};
+
+            if (event === 'issues') {
+              issueNumbers = [payload.issue.number];
+              if (payload.action === 'assigned') {
+                targetStatus = 'In Progress';
+                moveOptions = { skipIfIn: ['In Review', 'Done'] };
+              } else if (payload.action === 'closed') {
+                targetStatus = 'Done';
+              } else if (payload.action === 'reopened') {
+                targetStatus = 'In Progress';
+              }
+            } else if (event === 'create' && payload.ref_type === 'branch') {
+              issueNumbers = extractIssueNumbersFromBranch(payload.ref);
+              targetStatus = 'In Progress';
+              moveOptions = { skipIfIn: ['In Review', 'Done'] };
+            } else if (event === 'pull_request' || event === 'pull_request_target') {
+              const pr = payload.pull_request;
+              issueNumbers = await getLinkedIssuesForPr(pr);
+              if (payload.action === 'closed' && pr.merged) {
+                targetStatus = 'Done';
+              } else if (
+                payload.action === 'opened' ||
+                payload.action === 'reopened' ||
+                payload.action === 'ready_for_review'
+              ) {
+                targetStatus = pr.draft ? 'In Progress' : 'In Review';
+              }
+            } else if (event === 'pull_request_review' && payload.action === 'submitted') {
+              const pr = payload.pull_request;
+              const state = (payload.review?.state || '').toLowerCase();
+              issueNumbers = await getLinkedIssuesForPr(pr);
+              if (state === 'changes_requested') {
+                targetStatus = 'In Progress';
+                moveOptions = { skipIfIn: ['Done'] };
+              } else if (state === 'approved') {
+                targetStatus = 'In Review';
+                moveOptions = { skipIfIn: ['Done'] };
+              }
+            }
+
+            if (!targetStatus || issueNumbers.length === 0) {
+              core.info(`No Kanban transition needed (event=${event}, action=${payload.action}, issues=${issueNumbers.join(',')}).`);
+              return;
+            }
+
+            for (const num of issueNumbers) {
+              await ensureAndMoveIssue(num, targetStatus, moveOptions);
+            }
