@@ -1,0 +1,268 @@
+/* Mockup 05 — Certificate Preview & COI Jury Scoring Panel */
+.tp-cert-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tp-verify-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  height: 36px;
+  border-radius: var(--hk-radius-sm);
+  border: 1px solid var(--hk-border-default);
+  background: var(--hk-bg-surface);
+  color: var(--hk-text-secondary);
+}
+
+.tp-verify-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--hk-text-primary);
+  font-family: var(--hk-font-mono);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.tp-code-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tp-code-chip {
+  padding: 3px 9px;
+  border-radius: var(--hk-radius-pill);
+  border: 1px solid var(--hk-border-subtle);
+  background: var(--hk-bg-elevated);
+  color: var(--hk-text-secondary);
+  font-family: var(--hk-font-mono);
+  font-size: 11px;
+}
+
+.tp-code-chip--active {
+  border-color: var(--hk-amber);
+  color: var(--hk-gold);
+}
+
+.tp-cert-frame {
+  padding: 20px 18px;
+  border-radius: var(--hk-radius-md);
+  border: 2px solid rgba(245, 158, 11, 0.55);
+  background: var(--hk-bg-code);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.tp-cert-trophy {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hk-grad-warm);
+  color: #080c16;
+  margin-bottom: 4px;
+}
+
+.tp-cert-award {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--hk-text-primary);
+}
+
+.tp-cert-event,
+.tp-cert-presented,
+.tp-cert-caption {
+  font-size: 12px;
+  color: var(--hk-text-secondary);
+  margin: 0;
+}
+
+.tp-cert-recipient {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--hk-text-primary);
+}
+
+.tp-cert-score {
+  font-family: var(--hk-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hk-gold);
+}
+
+.tp-cert-footer {
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hk-border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tp-qr-box {
+  padding: 6px;
+  background: #fff;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(7, 6px);
+  grid-template-rows: repeat(7, 6px);
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.tp-qr-on { background: #0f172a; }
+.tp-qr-off { background: transparent; }
+
+.tp-cert-proof {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.tp-crypto-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--hk-radius-pill);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--hk-emerald);
+  font-family: var(--hk-font-mono);
+  font-size: 10.5px;
+}
+
+.tp-sig-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--hk-text-muted);
+}
+
+.tp-cert-invalid {
+  padding: 28px 16px;
+  border-radius: var(--hk-radius-md);
+  border: 1px dashed rgba(244, 63, 94, 0.5);
+  color: var(--hk-rose);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+/* Jury Scoring Panel */
+.tp-jury-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tp-jury-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tp-jury-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--hk-text-secondary);
+}
+
+.tp-jury-meta strong {
+  font-family: var(--hk-font-mono);
+  font-size: 18px;
+  color: var(--hk-text-primary);
+}
+
+.tp-coi-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--hk-radius-md);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.1);
+  color: var(--hk-rose);
+}
+
+.tp-coi-alert p {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--hk-text-secondary);
+}
+
+.tp-slider-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.tp-slider-card {
+  padding: 12px;
+  border-radius: var(--hk-radius-sm);
+  border: 1px solid var(--hk-border-subtle);
+  background: var(--hk-bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tp-slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--hk-text-secondary);
+}
+
+.tp-slider-head strong {
+  font-family: var(--hk-font-mono);
+  color: var(--hk-text-primary);
+}
+
+.tp-comment-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--hk-text-secondary);
+}
+
+.tp-comment-input {
+  border-radius: var(--hk-radius-sm);
+  border: 1px solid var(--hk-border-default);
+  background: var(--hk-bg-surface);
+  color: var(--hk-text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+@media (max-width: 980px) {
+  .tp-main-grid {
+    grid-template-columns: 1fr;
+  }
+}

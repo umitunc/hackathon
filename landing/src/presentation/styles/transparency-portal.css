@@ -1,0 +1,200 @@
+/* Mockup 05 — Public Transparency Portal, Leaderboard & Weight Bar */
+.tp-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tp-topbar {
+  padding: 15px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tp-topbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tp-topbar-left strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--hk-text-primary);
+}
+
+.tp-logo-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hk-grad-cool);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.tp-url-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--hk-radius-pill);
+  border: 1px solid var(--hk-border-default);
+  background: var(--hk-bg-elevated);
+  font-family: var(--hk-font-mono);
+  font-size: 12px;
+  color: var(--hk-text-secondary);
+}
+
+.tp-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.tp-panel {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tp-panel-head h3,
+.tp-cert-top h3,
+.tp-jury-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--hk-text-primary);
+}
+
+.tp-panel-head p,
+.tp-jury-head p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--hk-text-secondary);
+}
+
+.tp-table-wrap {
+  overflow-x: auto;
+}
+
+.tp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.tp-table th {
+  text-align: left;
+  padding: 10px 8px;
+  font-size: 12px;
+  color: var(--hk-text-secondary);
+  border-bottom: 1px solid var(--hk-border-subtle);
+  white-space: nowrap;
+}
+
+.tp-col-weight {
+  display: block;
+  font-family: var(--hk-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--hk-text-muted);
+}
+
+.tp-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--hk-border-subtle);
+  color: var(--hk-text-primary);
+}
+
+.tp-col-num {
+  text-align: center;
+  font-family: var(--hk-font-mono);
+}
+
+.tp-row-winner {
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.tp-team-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.tp-trophy {
+  color: var(--hk-gold);
+}
+
+.tp-rank {
+  font-family: var(--hk-font-mono);
+  font-size: 12px;
+  color: var(--hk-text-secondary);
+}
+
+.tp-total-cell {
+  font-weight: 800;
+  color: var(--hk-gold);
+  white-space: nowrap;
+}
+
+[data-theme='light'] .tp-total-cell {
+  color: #b45309;
+}
+
+.tp-hash-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--hk-radius-pill);
+  border: 1px solid rgba(14, 165, 233, 0.45);
+  background: rgba(14, 165, 233, 0.12);
+  color: var(--hk-cyan);
+  font-family: var(--hk-font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tp-dist-block h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--hk-text-primary);
+}
+
+.tp-dist-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tp-dist-chip {
+  padding: 3px 9px;
+  border-radius: var(--hk-radius-pill);
+  font-family: var(--hk-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--hk-border-subtle);
+  color: var(--hk-text-primary);
+}
+
+.tp-dist-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+}
+
+.tp-dist-seg--cobalt { background: #1d4ed8; }
+.tp-dist-seg--cyan { background: var(--hk-sky); }
+.tp-dist-seg--amber { background: var(--hk-amber); }
+.tp-dist-seg--gold { background: var(--hk-gold); }
