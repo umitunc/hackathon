@@ -1,0 +1,202 @@
+/* Mockup 03 — Team Actions, Waitlist, QR Check-in & COI Auto-Guard */
+.mq-team-actions,
+.mq-waitlist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.mq-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: var(--hk-radius-pill);
+  border: 1px solid var(--hk-border-default);
+  background: var(--hk-bg-elevated);
+  color: var(--hk-text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.mq-chip-btn--active {
+  border-color: var(--hk-sky);
+  color: var(--hk-cyan);
+  background: rgba(14, 165, 233, 0.14);
+}
+
+.mq-chip-btn--danger:hover {
+  color: var(--hk-rose);
+  border-color: rgba(244, 63, 94, 0.5);
+}
+
+.mq-note-drawer {
+  margin-top: 8px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.mq-note-input {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--hk-border-default);
+  background: var(--hk-bg-surface);
+  color: var(--hk-text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+}
+
+.mq-waitlist-box {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mq-waitlist-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hk-amber);
+}
+
+.mq-waitlist-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--hk-text-primary);
+}
+
+.mq-waitlist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mq-waitlist-row {
+  padding: 10px 12px;
+  border-radius: var(--hk-radius-sm);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: rgba(245, 158, 11, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mq-pos-chip {
+  font-family: var(--hk-font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: var(--hk-radius-pill);
+  border: 1px solid var(--hk-border-default);
+  color: var(--hk-text-secondary);
+}
+
+/* QR Check-in Card */
+.mq-qr-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.mq-qr-card h3,
+.mq-coi-card h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--hk-text-primary);
+}
+
+.mq-pass-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.mq-qr-frame {
+  padding: 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+}
+
+.mq-qr-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 14px);
+  grid-template-rows: repeat(7, 14px);
+  gap: 2px;
+}
+
+.mq-qr-cell--on {
+  background: #0f172a;
+  border-radius: 2px;
+}
+
+.mq-qr-cell--off {
+  background: transparent;
+}
+
+.mq-qr-meta {
+  margin: 0;
+  font-family: var(--hk-font-mono);
+  font-size: 12px;
+  color: var(--hk-text-secondary);
+}
+
+/* COI Auto-Guard Card */
+.mq-coi-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  border-color: rgba(244, 63, 94, 0.48);
+  background: rgba(244, 63, 94, 0.08);
+}
+
+.mq-coi-icon {
+  color: var(--hk-rose);
+}
+
+.mq-coi-headline {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--hk-text-primary);
+}
+
+.mq-coi-body {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--hk-text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .mq-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .mq-pair-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mq-connector {
+    justify-content: center;
+  }
+}
