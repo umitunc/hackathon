@@ -12,6 +12,8 @@ import '@presentation/styles/cutoff-panels.css';
 import '@presentation/styles/constitution-studio.css';
 import '@presentation/styles/constitution-panels.css';
 import '@presentation/styles/constitution-bottom.css';
+import '@presentation/styles/transparency-portal.css';
+import '@presentation/styles/transparency-panels.css';
 import '@presentation/styles/hero-fx.css';
 import '@presentation/styles/mobile.css';
 import { HACKATHON_PALETTE, HACKATHON_PALETTE_ID } from '@infrastructure/theme/hackathonPalette';
